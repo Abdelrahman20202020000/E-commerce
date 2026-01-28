@@ -1,0 +1,35 @@
+<div class="cart-container">
+  <button class="delete-cart" (click)="deleteFullCart()">Delete Full Cart</button>
+
+  <div class="products-container">
+    <div *ngFor="let product of myCart.products" class="product-card">
+      <img [src]="staticURL + product.product.imgUrl" alt="{{ product.product.name }}" class="product-img">
+      <div class="product-info">
+        <h3 class="product-name">{{ product.product.name }}</h3>
+        <p class="product-qty">Quantity: {{ product.quantity }}</p>
+        <p class="product-price">Price: ${{ product.price }}</p>
+      </div>
+      <button class="delete-product" (click)="deleteProductFromCart(product.product._id)">Delete</button>
+    </div>
+  </div>
+
+  <div class="cart-summary">
+    <h3>Total Quantity: {{ myCart.totalQuantity }}</h3>
+    <h3>Total Price: ${{ myCart.totalPrice }}</h3>
+  </div>
+<h3>Changed Price</h3>
+  <div class="products-container">
+    <div *ngFor="let product of changedPriceProducts.products" class="product-card">
+      <img [src]="staticURL + product.product.imgUrl" alt="{{ product.product.name }}" class="product-img">
+      <div class="product-info">
+        <h3 class="product-name">{{ product.product.name }}</h3>
+        <p class="product-qty">Quantity: {{ product.quantity }}</p>
+        <p class="product-price">Price: ${{ product.product.price }}</p>
+      </div>
+      <button class="delete-product" (click)="approveChanges(product.product._id!)">Approve Changes</button>
+      <button class="delete-product" (click)="refusePriceChangd(product.product._id!)">Refuse Changes</button>
+    </div>
+  </div>
+  
+  <button class="delete-product" (click)="createPurchase()">Make Order</button>
+</div>

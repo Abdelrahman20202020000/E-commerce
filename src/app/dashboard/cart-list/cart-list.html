@@ -1,0 +1,16 @@
+  <div class="products-container">
+    @for(cart of carts; track cart){
+
+    <div class="product-cart">
+      <h3 class="product-name">{{ cart.user }}</h3>
+      <p class="product-price">{{ cart.products }}</p>
+      <p class="product-desc">{{ cart.totalQuantity }}</p>
+      <p class="product-category">Category: {{ cart.totalPrice }}</p>
+      <p class="product-category">SubCategory: {{ cart.isCheckedOut }}</p>
+      <div class="product-actions">
+        <button class="btn view-details">View</button>
+    </div>
+    </div>
+
+}
+</div>

@@ -1,0 +1,25 @@
+<div class="add-product-container">
+    <h2>Add New Sub-Category</h2>
+  
+    <form [formGroup]="subcategoryForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Name:</label>
+        <input formControlName="name" type="text" placeholder="SubCategory Name">
+      </div>
+
+      <div class="form-group">
+        <label>Slug:</label>
+        <input formControlName="slug" type="text" placeholder="SubCategory Name">
+      </div>
+
+      <div class="form-group">
+        <label>Category:</label>
+        <input formControlName="category" type="text" placeholder="SubCategory Name">
+      </div>
+
+      <button type="submit">Add Sub-Category</button>
+    </form>
+    <div class="server-error" *ngIf="serverError">
+      {{ serverError }}
+    </div>
+  </div>

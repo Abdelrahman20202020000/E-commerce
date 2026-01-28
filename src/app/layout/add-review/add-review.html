@@ -1,0 +1,17 @@
+<div class="add-product-container">
+    <h2>Add New Review</h2>
+  
+    <form [formGroup]="reviewForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <label>Review:</label>
+        <textarea formControlName="opinion" placeholder="Product Description"></textarea>
+      </div>
+
+      <button type="submit">Add Review</button>
+    </form>
+    <!-- <div class="server-error" *ngIf="serverError">
+      {{ serverError }}
+    </div> -->
+  </div>
+  

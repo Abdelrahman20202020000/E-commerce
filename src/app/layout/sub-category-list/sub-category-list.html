@@ -1,0 +1,13 @@
+<div class="products-container">
+    @for(subCategory of subCategories; track subCategory){
+
+    <div class="product-details">
+      <h3 class="product-name">SubCategory Name: {{ subCategory.name }}</h3>
+      <p class="product-price">SubCategory Slug: {{ subCategory.slug }}</p>
+    </div>
+
+    <div class="product-actions">
+      <button class="btn view-details" (click)="getProductsBySubCategory(subCategory._id!)">View Products</button>
+    </div>
+}
+</div>

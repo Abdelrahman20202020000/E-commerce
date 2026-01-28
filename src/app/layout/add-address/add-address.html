@@ -1,0 +1,37 @@
+<div class="add-product-container">
+    <h2>Add Address</h2>
+  
+    <form [formGroup]="addressForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <label>BuldingNumber:</label>
+        <input formControlName="buldingNumber" type="text" placeholder="BuldingNumber">
+      </div> 
+
+      <div class="form-group">
+        <label>Floor:</label>
+        <input formControlName="floor" type="text" placeholder="floor">
+      </div>
+      
+      <div class="form-group">
+        <label>Apartment:</label>
+        <input formControlName="apartment" type="text" placeholder="apartment">
+      </div> 
+
+      <div class="form-group">
+        <label>Streat Name:</label>
+        <input formControlName="streatName" type="text" placeholder="streatName">
+      </div> 
+
+      <div class="form-group">
+        <label>Special Mark:</label>
+        <input formControlName="specialMark" type="text" placeholder="specialMark">
+      </div>
+
+      <button type="submit" >Add Category</button>
+    </form>
+    <!-- <div class="server-error" *ngIf="serverError">
+      {{ serverError }}
+    </div> -->
+  </div>
+  

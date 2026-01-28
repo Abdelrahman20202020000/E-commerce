@@ -1,0 +1,22 @@
+<div class="products-container">
+    @for(purchase of purchases; track purchase){
+
+    <div class="product-details">
+      <h3 class="product-name">{{ purchase.user?.firstName }}</h3>
+      <p class="product-price">User Name: {{ purchase.userName }}</p>
+      <p class="product-desc">User Address: {{ purchase.userAddress }}</p>
+      <p class="product-desc">Phone: {{ purchase.userPhone }}</p>
+      <p class="product-desc">Products: {{ purchase.products }}</p>
+      <p class="product-desc">Total Price: {{ purchase.price }}</p>
+      <p class="product-desc">Quantity: {{ purchase.quantity }}</p>
+      <p class="product-desc">Is Canceled: {{ purchase.isCancelledByAdmin }}</p>
+      <p class="product-desc">Status: {{ purchase.status }}</p>
+    </div>
+
+    <div class="product-actions">
+      <button class="btn add-to-cart">Add to Cart</button>
+      <button class="btn view-details">View</button>
+      <!-- <button class="btn view-details" (click)="approveRefund(purchase._id!)">Approve</button> -->
+    </div>
+}
+</div>

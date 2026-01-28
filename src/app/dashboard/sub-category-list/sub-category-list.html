@@ -1,0 +1,13 @@
+<div class="products-container">
+    @for(subCategory of subCategories; track subCategory){
+
+    <div class="product-card">
+      <h3 class="product-name">SubCategory Name: {{ subCategory.name }}</h3>
+      <p class="product-desc">SubCategory Slug: {{ subCategory.slug }}</p>
+      <div class="product-actions">
+        <button class="btn view-details">View</button>
+        <button class="btn view-details" (click)="deleteSubCategory(subCategory._id!)">Delete</button>
+      </div>
+    </div>
+}
+</div>

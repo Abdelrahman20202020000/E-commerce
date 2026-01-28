@@ -1,0 +1,17 @@
+<div class="product-card">
+    <div class="product-image">
+<img  [src]="staticURL +  myProduct.imgUrl" alt=""><br>
+</div>
+
+<div class="product-details">
+    <h3 class="product-name">{{ myProduct.name }}</h3>
+    <p class="product-price">{{ myProduct.price }}</p>
+    <p class="product-desc">{{ myProduct.description }}</p>
+    <p class="product-category">Category: {{ myProduct.category?.name }}</p>
+    <p class="product-category">SubCategory: {{ myProduct.subCategory?.name }}</p>
+    <div class="product-actions">
+      <button class="btn view-details">View</button>
+      <button class="btn view-details" (click)="deleteProduct(myProduct._id!)">Delete</button>
+    </div>
+  </div>
+</div>

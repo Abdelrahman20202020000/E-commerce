@@ -1,0 +1,20 @@
+<div class="products-container">
+    @for(user of users; track user){
+      <div class="product-card">
+      <h3 class="product-name">Name: {{user.firstName}} {{user.lastName}}</h3>
+      <h3 class="product-desc">Age: {{user.age}}</h3>
+      <h3 class="product-desc">Email: {{user.email}}</h3>
+      <h3 class="product-desc">Email: {{user.phone}}</h3>
+      <!-- <h3 class="product-name">Address: {{user.addresses?.buldingNumber }}</h3> -->
+      <!-- <div *ngFor="let addr of user.addresses">
+        <h3 class="product-name">
+          Address: {{addr.buldingNumber}}, Floor: {{addr.floor}}, {{addr.apartment}}
+        </h3>
+      </div> -->
+      <div class="product-actions">
+        <button class="btn view-details">View</button>
+        <!-- <button class="btn view-details" (click)="deleteUser(user._id!)">Delete</button> -->
+    </div>
+  </div>
+}
+</div>

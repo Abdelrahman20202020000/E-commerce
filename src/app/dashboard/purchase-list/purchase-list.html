@@ -1,0 +1,85 @@
+<!-- 
+<div class="container mt-4">
+    <div class="row">
+      @for(product of products; track product) {
+        <div class="col-md-4 mb-3">
+          <div class="card h-100">
+            
+            <div class="card-body">
+              <h5 class="card-title">Name:{{ product.name }}</h5>
+              <p class="card-text">Price: {{ product.price }}</p>
+            </div>
+  
+            <div class="card-footer">
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+  
+    <div class="products-container">
+    @for(purchase of purchases; track purchase){
+
+    <div class="product-details">
+      <h3 class="product-name">{{ purchase.user?.firstName }}</h3>
+      <p class="product-price">User Name: {{ purchase.userName }}</p>
+      <p class="product-desc">User Address: {{ purchase.userAddress }}</p>
+      <p class="product-desc">Phone: {{ purchase.userPhone }}</p>
+      <p class="product-desc">Products: {{ purchase.products }}</p>
+      <p class="product-desc">Total Price: {{ purchase.price }}</p>
+      <p class="product-desc">Quantity: {{ purchase.quantity }}</p>
+      <p class="product-desc">Is Canceled: {{ purchase.isCancelled }}</p>
+      <p class="product-desc">Status: {{ purchase.status }}</p>
+    </div>
+
+    <div class="product-actions">
+      <button class="btn add-to-cart">Add to Cart</button>
+      <button class="btn view-details">View</button>
+      <button class="btn view-details" (click)="deleteProduct(product._id!)">Delete</button> 
+    </div>
+  }
+  </div>
+    -->
+
+    <button class="btn view-details" (click)="filter('all')">All purchase</button>
+    <button class="btn view-details" (click)="filter('approved')">Approved purchase</button>
+    <button class="btn view-details" (click)="filter('refused')">Refused purchase</button>
+    <button class="btn view-details" (click)="filter('shipped')">Shipped purchase</button>
+    <button class="btn view-details" (click)="filter('recieved')">Recieved purchase</button>
+    <button class="btn view-details" (click)="filter('refunded')">Canceled purchase</button>
+
+<div class="products-container">
+  @for(purchase of filteredPurchases; track purchase){
+  <div class="product-card">
+    <h3 class="product-name">User Name: {{ purchase.userName }}</h3>
+    <p class="product-desc">Building Number: {{ purchase.userAddress.buldingNumber }}</p>
+    <p class="product-desc">Floor: {{ purchase.userAddress.floor }}</p>
+    <p class="product-desc">Apartment: {{ purchase.userAddress.apartment }}</p>
+    <p class="product-desc">Streat Name: {{ purchase.userAddress.streatName }}</p>
+    <p class="product-desc">Special Mark: {{ purchase.userAddress.specialMark }}</p>
+    <p class="product-desc">User Phone: {{ purchase.userPhone }}</p>
+
+       <div *ngFor="let product of purchase.products">
+        <h3 class="product-name">
+          <p class="product-desc">Product: {{ product.product.name }}</p>
+        </h3>
+      </div>
+  <p class="product-desc">Status: {{ purchase.status }}</p>
+    <p class="product-desc">quantity: {{ purchase.quantity }}</p>
+    <p class="product-desc">price: {{ purchase.price }}</p>
+    <div class="product-actions" *ngIf="purchase.status==='pending'">
+      <button class="btn view-details"  (click)="acceptPurchase(purchase._id!)">Accept purchase</button>
+      <button class="btn view-details"  (click)="refusePurchase(purchase._id!)">Refuse purchase</button>
+    </div>
+    <div class="product-actions" *ngIf="purchase.status==='approved'">
+      <button class="btn view-details"  (click)="changePurchseStatus(purchase._id!,'shipped')">Shippe purchase</button>
+    </div>
+    <div class="product-actions" *ngIf="purchase.status==='shipped'">
+      <button class="btn view-details"  (click)="changePurchseStatus(purchase._id!,'recieved')">recieved purchase</button>
+    </div>
+  </div>
+
+
+}
+</div>

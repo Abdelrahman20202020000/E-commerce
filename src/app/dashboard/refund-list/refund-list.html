@@ -1,0 +1,33 @@
+<button class="btn view-details" (click)="filter('all')">All Refund request</button>
+<button class="btn view-details" (click)="filter('refunded')">Refunded purchases</button>
+<button class="btn view-details" (click)="filter('rejected refund')">All Rejected Refund</button>
+<div class="products-container">
+    @for(purchase of filteredPurchases; track purchase){
+
+    <div class="product-card">
+      <p class="product-name">User Name: {{ purchase.userName }}</p>
+      <p class="product-desc">Building Number: {{ purchase.userAddress.buldingNumber }}</p>
+      <p class="product-desc">Floor: {{ purchase.userAddress.floor }}</p>
+      <p class="product-desc">Apartment: {{ purchase.userAddress.apartment }}</p>
+      <p class="product-desc">Streat Name: {{ purchase.userAddress.streatName }}</p>
+      <p class="product-desc">Special Mark: {{ purchase.userAddress.specialMark }}</p>
+        <p class="product-desc">Phone: {{ purchase.userPhone }}</p>
+        
+        <div *ngFor="let product of purchase.products">
+          <h3 class="product-name">
+            <p class="product-desc">Product: {{ product.product.name }}</p>
+          </h3>
+        </div>
+
+      <p class="product-desc">Total Price: {{ purchase.price }}</p>
+      <p class="product-desc">Quantity: {{ purchase.quantity }}</p>
+      <p class="product-desc">Is Canceled: {{ purchase.isCancelledByAdmin }}</p>
+      <p class="product-desc">Status: {{ purchase.status }}</p>
+      <div class="product-actions" *ngIf="purchase.isCancelledByAdmin==false && purchase.status !== 'rejected refund'">
+        <button class="btn view-details" (click)="approveRefund(purchase._id!)">Approve</button>
+        <button class="btn view-details" (click)="rejectRefund(purchase._id!)">Reject</button>
+      </div>
+    </div>
+
+}
+</div>

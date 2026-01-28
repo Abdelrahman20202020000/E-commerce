@@ -1,0 +1,24 @@
+<div class="products-container">
+    @for(purchase of purchases; track purchase){
+    <div class="product-card">
+      <h3 class="product-name">User Name: {{ purchase.userName }}</h3>
+      <p class="product-desc">Building Number: {{ purchase.userAddress.buldingNumber }}</p>
+      <p class="product-desc">Floor: {{ purchase.userAddress.floor }}</p>
+      <p class="product-desc">Apartment: {{ purchase.userAddress.apartment }}</p>
+      <p class="product-desc">Streat Name: {{ purchase.userAddress.streatName }}</p>
+      <p class="product-desc">Special Mark: {{ purchase.userAddress.specialMark }}</p>
+      <p class="product-desc">User Phone: {{ purchase.userPhone }}</p>
+      <p class="product-desc">Status: {{ purchase.status }}</p>
+
+      <p class="product-desc">quantity: {{ purchase.quantity }}</p>
+      <p class="product-desc">price: {{ purchase.price }}</p>
+      <div class="product-actions" *ngIf="purchase.status==='pending'">
+        <button class="btn view-details"  (click)="cancelPurchase(purchase._id!)">Cancel purchase</button>
+      </div>
+      <div class="product-actions" *ngIf="purchase.status==='recieved'">
+        <button class="btn view-details"  (click)="refundRequest(purchase._id!)">Refund purchase</button>
+      </div>
+    </div>
+
+}
+</div>

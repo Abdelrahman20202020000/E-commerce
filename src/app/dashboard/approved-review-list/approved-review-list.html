@@ -1,0 +1,12 @@
+<div class="products-container">
+    @for (review of reviews; track review){
+
+    <div class="product-card">
+      <p class="product-desc">{{ review.opinion }}</p>
+      <div class="product-actions">
+        <button class="btn view-details" (click)="hideReview(review._id!)">Hide</button>
+      </div>
+    </div>
+
+}
+</div>

@@ -1,0 +1,20 @@
+<div class="products-container">
+<h3 product-name>{{user.firstName}} {{user.lastName}}</h3>
+<p class="product-desc"> Phone: {{ user.phone }}</p>
+
+<div *ngFor="let add of user.addresses">
+  <div class="product-card">
+
+    <h3 class="product-name">
+      <p class="product-desc">Bulding Number: {{add.buldingNumber}}</p>
+        <p class="product-desc"> Floor: {{add.floor}}</p>
+          <p class="product-desc"> Apartment: {{add.apartment}} </p>
+            <p class="product-desc"> Streat Name: {{add.streatName}} </p>
+              <p class="product-desc"> Special Mark: {{add.specialMark}}</p>
+                <p class="product-desc"> Special Mark: {{add._id}}</p>
+      <button class="btn view-details" (click)="activeAddress(add._id!)">Active</button>
+
+    </h3>
+  </div>
+</div>
+</div>
